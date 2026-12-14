@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;color:#123e35;background:#fcfbf7;font:16px Arial,sans-serif}
+nav,.wrap{width:min(1120px,92%);margin:auto}
+nav,.row,form,#tabs,.top,.links,button,.brand{display:flex;align-items:center;gap:12px}
+nav{height:82px}
+.brand{font-weight:800;font-size:29px;letter-spacing:-1.6px;gap:0;margin-right:auto}
+.brand b{background:#11684f;color:white;border-radius:50% 50% 50% 8%;width:36px;text-align:center;line-height:36px;font-size:21px;margin-right:9px}
+i,span{color:#198461;font-style:normal}
+button,select,input{color:inherit;font:600 14px Arial;border:none;background:none;cursor:pointer;min-width:0}
+button,select{padding:12px 16px;border-radius:30px}
+.primary,#tabs .active,#saved.active{background:#105642;color:white}
+button:hover,a:hover,select:hover{filter:brightness(.85);text-decoration:underline}
+a{color:inherit;text-decoration:none}
+section{text-align:center;background:#ecf4ea url(sky.svg) center bottom/100% auto no-repeat;padding:56px 4% 62px}
+small{font:bold 11px Arial;letter-spacing:2.5px;color:#257159}
+h1,h2{font-family:Georgia;font-weight:normal}
+h1{font-size:clamp(42px,5.2vw,78px);letter-spacing:-.055em;margin:20px auto 12px;line-height:1}
+p{color:#526961;line-height:1.5;margin:0}
+section p{font-size:18px}
+form{max-width:730px;margin:32px auto 0;background:white;padding:9px 10px 9px 22px;border-radius:40px;box-shadow:0 6px 24px #153c3020}
+strong{font:32px Georgia;transform:rotate(-20deg)}
+input{flex:1;font-weight:400;cursor:text;font-size:16px}
+form select{border-left:1px solid #ddd;border-radius:0;max-width:32%}
+form button{padding:16px 28px}
+#tabs{justify-content:center;padding:30px 0;border-bottom:1px solid #dde3db;flex-wrap:wrap}
+#tabs button,.row select{border:1px solid #dae1d8;background:white}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row{margin:34px 0 22px}
+h2{font-size:33px;letter-spacing:-1px;margin:0}
+output{background:#e5eee5;padding:5px 10px;border-radius:22px;font-size:14px}
+.row select{margin-left:auto;font-weight:400}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+article{background:white;border:1px solid #dfe4dc;border-radius:19px;padding:23px;display:flex;flex-direction:column;overflow-wrap:anywhere;min-width:0}
+.top{font-size:13px;font-weight:bold;color:var(--tone)}
+.top svg{background:var(--bg);width:44px;height:44px;padding:10px;border-radius:14px}
+.top button,#close{margin-left:auto;font:28px Arial;padding:4px;color:#527569}
+.top button.active{color:#b34b32}
+h3{margin:21px 0 8px;letter-spacing:-.7px;font-size:22px}
+article p{font-size:15px;padding-bottom:22px}
+.links{margin-top:auto;border-top:1px solid #eee;padding-top:17px;font-size:14px;font-weight:bold;flex-wrap:wrap}
+.links a:last-child{margin-left:auto;font-weight:400;color:#61736a}
+#status,footer{text-align:center;padding:30px;font-size:13px}
+footer{background:#123e35;color:white}
+dialog{max-width:min(420px,90%);color:inherit;border:0;border-radius:18px;padding:26px}
+dialog p{margin:18px 0}
+@media(max-width:950px){#cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:660px){
+nav{height:68px;gap:4px}.brand{font-size:22px}.brand b{width:27px;line-height:27px;font-size:16px;margin-right:5px}
+button,select{padding:10px 8px;font-size:12px}
+section{padding:38px 4%}section p{font-size:15px}
+form{flex-wrap:wrap;border-radius:20px;padding:12px;gap:6px}input{flex:auto;width:85%;font-size:14px}form select{max-width:55%;border:0}form button{margin-left:auto;padding:12px 25px}
+#tabs{gap:7px;padding:20px 0}#tabs button{gap:5px}
+.row{gap:6px;margin:22px 0 15px}h2{font-size:23px}.row select{width:104px}
+#cards{grid-template-columns:1fr}
+}

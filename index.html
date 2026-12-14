@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SomaList • Twin Cities Somali Business Directory</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav><a class="brand" href="./"><b>★</b>Soma<i>List</i></a><button id="saved">♡ &nbsp; Saved</button><button class="primary" id="add">＋ Add business</button></nav></header>
+<main><section>
+<small>MINNEAPOLIS &nbsp; ✦ &nbsp; SAINT PAUL</small>
+<h1>Discover Somali businesses<span>.</span></h1>
+<p>Explore local favorites across the Twin Cities.</p>
+<form id="search"><strong aria-hidden="true">⌕</strong><input type="search" aria-label="Search directory" placeholder="Search businesses, services, or streets"><select aria-label="City"><option value="">All cities</option></select><button class="primary">Search</button></form>
+</section>
+<div class="wrap"><div id="tabs"></div>
+<div class="row"><h2 id="heading">All businesses</h2><output></output><select id="sort" aria-label="Sort listings"><option>Default order</option><option>Name A–Z</option><option>City A–Z</option></select></div>
+<div id="cards"></div><p id="status"></p></div></main>
+<footer>SomaList.com &nbsp; · &nbsp; Twin Cities, Minnesota &nbsp; · &nbsp; Confirm details before visiting.</footer>
+<dialog><button id="close" aria-label="Close">×</button><h2>Suggest a business</h2><p>Community submissions are coming soon. The directory editor can add listings in the meantime.</p></dialog>
+<script src="config.js"></script><script src="listings.js"></script><script src="app.js"></script></body></html>
