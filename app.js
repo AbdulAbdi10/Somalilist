@@ -7,7 +7,7 @@ const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 'M2 7h20v13H2zM9 7V4h6v3M2 12q10 5 20 0M12 13v3'];
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
 const colors=[[],['#24704b','#def2e3'],['#af522a','#ffead8'],['#715098','#f0e8fc'],['#356699','#e3effc']];
-let rows=starter,group=0,onlySaved=false,favorites=new Set();
+let rows=[],group=0,onlySaved=false,favorites=new Set();
 try{favorites=new Set(JSON.parse(localStorage.somalist||'[]'))}catch{}
 const city=$('select'),query=$('input'),cards=$('#cards');
 function element(parent,tag,label){
@@ -39,7 +39,7 @@ function render(){
  const order=$('#sort').selectedIndex;
  if(order)results.sort((a,b)=>a[order===2?2:0].localeCompare(b[order===2?2:0]));
  $('output').textContent=results.length;
- if(!results.length){
+ if(!rows.length)return; if(!results.length){
  element(cards,'p',onlySaved?'No saved matches. Use the heart to save a business.':'No matches found.');
  element(cards,'button','Show all businesses').onclick=()=>{onlySaved=false;group=0;query.value=city.value='';render()};
  }
@@ -64,12 +64,33 @@ $('#add').onclick=()=>settings.form?window.open(settings.form,'_blank','noopener
 $('#close').onclick=()=>$('dialog').close();
 query.oninput=city.onchange=$('#sort').onchange=render;
 $('form').onsubmit=e=>{e.preventDefault();render();$('#tabs').scrollIntoView({behavior:'smooth'})};
-populate();
-if(settings.feed){
- $('#status').textContent='Checking for updates…';
- fetch(settings.feed,{cache:'no-store',signal:AbortSignal.timeout(12000)}).then(res=>res.json()).then(data=>{
- if(!Array.isArray(data))throw Error();
- rows=data.filter(r=>Array.isArray(r)&&r.length===6&&r.every(v=>typeof v==='string')&&groups.indexOf(r[1])>0&&r[0]&&r[2]&&r[3]);
- populate();$('#status').textContent='';
- }).catch(()=>{$('#status').textContent='Updates unavailable. Showing starter listings.'});
+async function loadDirectory(){
+ const status=$('#status');
+ status.textContent='Loading businesses…';
+ cards.setAttribute('aria-busy','true');
+ $('output').hidden=true;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  if(!settings.feed)throw Error('Missing feed URL');
+  const response=await fetch(settings.feed,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data))throw Error('Invalid directory response');
+  rows=data.filter(r=>Array.isArray(r)&&r.length===6&&r.every(v=>typeof v==='string')&&groups.indexOf(r[1])>0&&r[0]&&r[2]&&r[3]);
+  populate();
+  $('output').hidden=false;
+  status.textContent=rows.length?'':data.length?'No complete listings available.':'No businesses published yet.';
+ }catch(error){
+  console.warn('Directory load failed',error);
+  status.textContent='Unable to load the directory. ';
+  const retry=element(status,'button','Try again');
+  retry.className='primary';
+  retry.style.margin='12px auto';
+  retry.onclick=loadDirectory;
+ }finally{
+  clearTimeout(timer);
+  cards.setAttribute('aria-busy','false');
+ }
 }
+loadDirectory();
