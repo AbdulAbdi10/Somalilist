@@ -1,0 +1,143 @@
+* {box-sizing:border-box}
+:root {
+  --ink:#132537;
+  --blue:#125d91;
+  --line:#cedbe4;
+  --paper:#eff7fc;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
+  --pad:clamp(18px,3.3vw,46px);
+  background:#e9eff3;
+}
+body {
+  margin:24px auto;
+  width:min(1220px,96%);
+  background:white;
+  color:var(--ink);
+  font:16px/1.5 Arial,sans-serif;
+  border:1px solid var(--line);
+  box-shadow:0 8px 32px #1838540c;
+  min-height:calc(100vh - 48px);
+  display:flex;
+  flex-direction:column;
+}
+main {flex:1}
+a {color:inherit;text-decoration:none}
+.skip:not(:focus) {position:absolute;clip-path:inset(100%)}
+:focus-visible {outline:3px solid #1581cf;outline-offset:2px}
+nav,button,label,.top,.links,.row,footer,small {display:flex;align-items:center;gap:10px}
+button,input,select {min-width:0;border:0;background:white;color:inherit;font:600 14px Arial,sans-serif}
+button,select {cursor:pointer;padding:0 16px;min-height:44px;border-radius:5px;justify-content:center}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:hover,select:hover,#saved.active {background:var(--paper);color:var(--blue)}
+.primary,#tabs button.active,#cards>button {background:var(--blue);color:white}
+.primary:hover,#cards>button:hover {background:#0a4269;color:white}
+nav {margin:0 var(--pad);padding:12px 0;border-bottom:4px double var(--ink)}
+.brand {margin-right:auto;width:min(208px,40vw)}
+.brand img {display:block;width:100%;height:auto}
+#saved,.row select {border:1px solid var(--line)}
+#saved.active svg {fill:currentColor}
+#add {gap:0}
+#add span:first-child {font-size:21px;margin-right:6px}
+.extra {white-space:pre}
+section {
+  margin:20px var(--pad) 0;
+  padding:38px 20px 34px;
+  background:linear-gradient(110deg,#e6f3fc,#f6fbff 52%,#e6f3fc);
+  border:1px solid #c9dfef;
+  text-align:center;
+}
+small {justify-content:center;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold;color:var(--blue)}
+small:before,small:after {content:"";width:40px;height:1px;background:#7eaac6}
+h1,h2,h3 {font-family:var(--serif);line-height:1.09;letter-spacing:-.04em;margin:0}
+h1 {font-size:clamp(40px,5.3vw,72px);margin:12px auto;text-wrap:balance}
+em,h1 span,.links {color:var(--blue)}
+p {color:#465f73;margin:0}
+section p {font:clamp(18px,1.65vw,23px)/1.35 var(--serif);text-wrap:balance}
+form {
+  display:grid;
+  grid-template-columns:1fr 24% auto;
+  align-items:center;
+  gap:8px;
+  background:white;
+  margin:26px auto 0;
+  max-width:780px;
+  padding:8px;
+  border:1px solid #b8cfdc;
+  border-radius:7px;
+  box-shadow:0 4px 10px #1937530a;
+}
+label {min-width:0;padding-left:10px;color:#526e81}
+input {width:100%;font:16px Arial;min-height:44px;color:var(--ink)}
+form select {border-left:1px solid var(--line);border-radius:0}
+form button {padding-inline:34px;font-size:16px;min-height:48px}
+.wrap {padding:0 var(--pad) 48px}
+#tabs {display:grid;grid-template-columns:repeat(6,1fr);padding:16px 0;border-bottom:4px double var(--ink);gap:8px}
+#tabs button {padding:4px;border:1px solid var(--line);gap:7px}
+#tabs button.active {border-color:var(--blue)}
+.row {margin:26px 0 17px;flex-wrap:wrap}
+h2 {font-size:clamp(28px,3vw,38px)}
+output {background:var(--paper);padding:3px 10px;color:var(--blue);font-weight:bold;border-radius:4px}
+.row select {margin-left:auto;font-weight:400}
+#cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article {
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:18px 21px 10px;
+  display:flex;
+  flex-direction:column;
+  overflow-wrap:anywhere;
+  box-shadow:0 2px 5px #19375308;
+}
+article:hover,article:focus-within {border-color:#87aec8;box-shadow:0 4px 14px #19375312}
+.top {font-size:14px;font-weight:bold;color:var(--tone,var(--blue))}
+.top svg {background:var(--bg,var(--paper));width:38px;height:38px;padding:9px;border-radius:5px}
+.top button,#close {margin-left:auto;font:28px Arial;padding:0;width:44px;color:#496987}
+.top button.active {color:#bb2350}
+h3 {font-size:27px;margin:15px 0 7px}
+article p {font-size:15px;padding-bottom:20px}
+.links {margin-top:auto;border-top:1px solid var(--line);padding-top:5px;font-size:14px;font-weight:bold;flex-wrap:wrap}
+.links a {padding:12px 0}
+.links a:hover,dialog a {text-decoration:underline}
+.links a:last-child:not(:only-child) {margin-left:auto}
+#status:not(:empty),#cards>p {text-align:center;padding:28px;grid-column:1/-1}
+#cards>button {grid-column:1/-1;justify-self:center}
+footer {background:var(--ink);color:#d6eaff;padding:24px var(--pad);font-size:14px;justify-content:space-between}
+footer strong {font:700 19px var(--serif);color:white;margin-right:10px}
+dialog {width:min(420px,90%);color:inherit;border:0;padding:24px}
+dialog::backdrop {background:#09294680}
+@media(max-width:1020px) {
+  #cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tabs {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:740px) {
+  body {margin:0;width:100%;border:none;min-height:100vh}
+  nav {gap:6px;padding:10px 0}
+  button,select {padding-inline:10px;gap:5px}
+  section {margin-top:14px;padding:26px 12px 18px}
+  small {letter-spacing:1.2px;font-size:10px;gap:6px}
+  small:before,small:after {width:18px}
+  h1 {max-width:10em;font-size:clamp(32px,9vw,46px)}
+  form {grid-template-columns:1.2fr 1fr;margin-top:18px;gap:6px;padding:6px}
+  label {grid-column:1/-1;padding:0 4px 4px;border-bottom:1px solid var(--line);gap:5px}
+  form select {border:0;font-size:16px;padding:0 4px}
+  form button {padding:0}
+  #tabs {gap:6px;padding:13px 0}
+  #tabs button {font-size:13px}
+  .row {margin:18px 0 14px}
+  #cards {grid-template-columns:1fr;gap:14px}
+  article {padding:14px 16px 7px}
+  .wrap {padding-bottom:32px}
+  footer {flex-direction:column;gap:6px;text-align:center}
+}
+@media(max-width:540px) {
+  :root {--pad:14px}
+  .extra {display:none}
+  #tabs {grid-template-columns:repeat(2,1fr)}
+  .row select {width:100%;font-size:16px}
+  nav button {padding-inline:8px;font-size:13px}
+}
+@media(max-width:374px) {
+  #saved svg,#tabs svg {display:none}
+  :root {--pad:10px}
+  small:before,small:after {display:none}
+}
