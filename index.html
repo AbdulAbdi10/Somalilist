@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f7fb">
+  <title>Somali Restaurants &amp; Businesses in Minnesota | MNSOMA</title>
+  <meta name="description" content="Find Somali restaurants, halal grocery stores, shops, media and local services in Minneapolis, Saint Paul and nearby Minnesota cities. Search by city or street.">
+  <link rel="canonical" href="https://www.mnsoma.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MNSOMA">
+  <meta property="og:url" content="https://www.mnsoma.com/">
+  <meta property="og:title" content="Somali Restaurants &amp; Businesses in Minnesota | MNSOMA">
+  <meta property="og:description" content="Explore Somali restaurants, halal groceries, shops, media and services across the Twin Cities. Search by city or street.">
+  <meta property="og:image" content="https://www.mnsoma.com/MNSOMA.png">
+  <meta property="og:image:alt" content="MNSOMA logo">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css?v=boxed2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "MNSOMA",
+    "alternateName": "MNSOMA.com",
+    "url": "https://www.mnsoma.com/",
+    "inLanguage": "en-US",
+    "description": "A directory of Somali restaurants and businesses in the Minneapolis–Saint Paul area of Minnesota."
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to search</a>
+<header>
+  <nav aria-label="Directory">
+    <a class="brand" href="./" aria-label="MNSOMA home"><img src="MNSOMA.png" alt="MNSOMA" width="2172" height="724"></a>
+    <button id="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg>Saved</button>
+    <button class="primary" id="add" aria-label="Add business"><span aria-hidden="true">+</span> Add<span class="extra"> business</span></button>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <small>Minneapolis <span>·</span> Saint Paul</small>
+    <h1 id="title"><em>Somali</em> restaurants &amp; businesses in Minnesota<span>.</span></h1>
+    <p>Find restaurants, halal grocery stores, shops, media and local services in Minneapolis, Saint Paul and across the Twin Cities.</p>
+    <form tabindex="-1" id="search" role="search">
+      <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search directory" placeholder="Business, service, or street">
+      </label>
+      <select aria-label="City"><option value="">All cities</option></select>
+      <button class="primary">Search</button>
+    </form>
+  </section>
+  <div class="wrap">
+    <div id="tabs" role="group" aria-label="Business categories"></div>
+    <div class="row">
+      <h2 id="heading">All businesses</h2><output aria-label="Matching businesses" hidden></output>
+      <select id="sort" aria-label="Sort listings"><option>Default order</option><option>Name A–Z</option><option>City A–Z</option></select>
+    </div>
+    <div id="cards"></div>
+    <p id="status" role="status">Loading businesses…</p>
+    <noscript>Enable JavaScript to view the directory.</noscript>
+  </div>
+</main>
+<footer><div><strong>MNSOMA.com</strong> Twin Cities, Minnesota</div>Confirm details before visiting.</footer>
+<dialog aria-labelledby="suggest">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="suggest">Suggest a business</h2>
+  <p><a href="https://forms.gle/M9njxAb9rRX3BFdFA">Open the business registration form</a></p>
+</dialog>
+<script>
+  document.getElementById('add').addEventListener('click', function (event) {
+    event.stopImmediatePropagation();
+    window.open('https://forms.gle/M9njxAb9rRX3BFdFA', '_blank', 'noopener,noreferrer');
+  }, true);
+</script>
+<script src="config.js?v=sheet1"></script>
+<script src="app.js?v=sheet1"></script>
+</body>
+</html>
