@@ -1,58 +1,282 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f7fb">
+  <meta name="format-detection" content="telephone=no">
   <title>MNSoma.com | Twin Cities Somali Business Directory</title>
-  <link rel="stylesheet" href="style.css?v=boxed2">
+  <link rel="stylesheet" href="style.css?v=boxed3">
 </head>
 <body>
+
 <a class="skip" href="#search">Skip to search</a>
+
 <header>
   <nav aria-label="Directory">
-    <a class="brand" href="./" aria-label="MNSOMA home"><img src="MNSOMA.png" alt="MNSOMA" width="2172" height="724"></a>
-    <button id="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg>Saved</button>
-    <button class="primary" id="add" aria-label="Add business"><span aria-hidden="true">+</span> Add<span class="extra"> business</span></button>
+    <a class="brand" href="./" aria-label="MNSOMA home">
+      <img src="MNSOMA.png" alt="MNSOMA" width="2172" height="724">
+    </a>
+
+    <button id="saved">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/>
+      </svg>
+      Saved
+    </button>
+
+    <button class="primary" id="add" aria-label="Add business">
+      <span aria-hidden="true">+</span>
+      Add<span class="extra"> business</span>
+    </button>
   </nav>
 </header>
+
 <main>
   <section aria-labelledby="title">
     <small>Minneapolis <span>·</span> Saint Paul</small>
-    <h1 id="title">Discover <em>Somali</em> businesses<span>.</span></h1>
+
+    <h1 id="title">
+      Discover <em>Somali</em> businesses<span>.</span>
+    </h1>
+
     <p>Find local shops, restaurants, and services across the Twin Cities.</p>
+
     <form tabindex="-1" id="search" role="search">
-      <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" aria-label="Search directory" placeholder="Business, service, or street">
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="m15 15 6 6"/>
+        </svg>
+
+        <input type="search"
+               aria-label="Search directory"
+               placeholder="Business, service, or street">
       </label>
-      <select aria-label="City"><option value="">All cities</option></select>
+
+      <select aria-label="City">
+        <option value="">All cities</option>
+      </select>
+
       <button class="primary">Search</button>
     </form>
   </section>
+
   <div class="wrap">
-    <div id="tabs" role="group" aria-label="Business categories"></div>
-    <div class="row">
-      <h2 id="heading">All businesses</h2><output aria-label="Matching businesses" hidden></output>
-      <select id="sort" aria-label="Sort listings"><option>Default order</option><option>Name A–Z</option><option>City A–Z</option></select>
+
+    <div id="tabs"
+         role="group"
+         aria-label="Business categories">
     </div>
+
+    <div class="row">
+      <h2 id="heading">All businesses</h2>
+
+      <output aria-label="Matching businesses" hidden></output>
+
+      <select id="sort" aria-label="Sort listings">
+        <option>Default order</option>
+        <option>Name A–Z</option>
+        <option>City A–Z</option>
+      </select>
+    </div>
+
     <div id="cards"></div>
+
     <p id="status" role="status">Loading businesses…</p>
-    <noscript>Enable JavaScript to view the directory.</noscript>
+
+    <noscript>
+      Enable JavaScript to view the directory.
+    </noscript>
+
   </div>
 </main>
-<footer><div><strong>MNSoma.com</strong> Twin Cities, Minnesota</div>Confirm details before visiting.</footer>
+
+<footer>
+  <div>
+    <strong>MNSoma.com</strong>
+    Twin Cities, Minnesota
+  </div>
+  Confirm details before visiting.
+</footer>
+
 <dialog aria-labelledby="suggest">
   <button id="close" aria-label="Close">×</button>
+
   <h2 id="suggest">Suggest a business</h2>
-  <p><a href="https://forms.gle/M9njxAb9rRX3BFdFA">Open the business registration form</a></p>
+
+  <p>
+    <a href="https://forms.gle/M9njxAb9rRX3BFdFA">
+      Open the business registration form
+    </a>
+  </p>
 </dialog>
+
 <script>
-  document.getElementById('add').addEventListener('click', function (event) {
-    event.stopImmediatePropagation();
-    window.open('https://forms.gle/M9njxAb9rRX3BFdFA', '_blank', 'noopener,noreferrer');
-  }, true);
+  // Open business registration form.
+  document.getElementById('add').addEventListener(
+    'click',
+    function (event) {
+      event.stopImmediatePropagation();
+
+      window.open(
+        'https://forms.gle/M9njxAb9rRX3BFdFA',
+        '_blank',
+        'noopener,noreferrer'
+      );
+    },
+    true
+  );
 </script>
+
+<script>
+  // Automatically convert business phone numbers
+  // into clickable telephone links.
+
+  (() => {
+    const cards = document.getElementById('cards');
+
+    const phonePattern =
+      /(?<![\w\d])(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?![\w\d])/g;
+
+    function normalizePhone(phone) {
+      const digits = phone.replace(/\D/g, '');
+
+      if (digits.length === 10) {
+        return '+1' + digits;
+      }
+
+      if (digits.length === 11 && digits.startsWith('1')) {
+        return '+' + digits;
+      }
+
+      return null;
+    }
+
+    function createPhoneLink(phone, number) {
+      const link = document.createElement('a');
+
+      link.href = 'tel:' + number;
+      link.className = 'phone-link';
+      link.textContent = phone;
+      link.setAttribute('aria-label', 'Call ' + phone);
+      link.title = 'Call ' + phone;
+
+      return link;
+    }
+
+    function makePhoneNumbersClickable() {
+
+      // Update any existing telephone links.
+      cards.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.classList.add('phone-link');
+
+        const number = normalizePhone(
+          link.getAttribute('href').slice(4)
+        );
+
+        if (number) {
+          link.href = 'tel:' + number;
+        }
+      });
+
+      // Find phone numbers displayed as plain text.
+      const walker = document.createTreeWalker(
+        cards,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            const parent = node.parentElement;
+
+            if (!parent ||
+                !parent.closest('article') ||
+                parent.closest(
+                  'a, button, script, style, input, textarea, svg'
+                )) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            phonePattern.lastIndex = 0;
+
+            return phonePattern.test(node.nodeValue)
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_REJECT;
+          }
+        }
+      );
+
+      const textNodes = [];
+
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+
+      textNodes.forEach(node => {
+        const text = node.nodeValue;
+        const fragment = document.createDocumentFragment();
+
+        let lastIndex = 0;
+
+        phonePattern.lastIndex = 0;
+
+        for (const match of text.matchAll(phonePattern)) {
+          const phone = match[0];
+          const number = normalizePhone(phone);
+
+          if (!number) continue;
+
+          fragment.appendChild(
+            document.createTextNode(
+              text.slice(lastIndex, match.index)
+            )
+          );
+
+          fragment.appendChild(
+            createPhoneLink(phone, number)
+          );
+
+          lastIndex = match.index + phone.length;
+        }
+
+        if (lastIndex === 0) return;
+
+        fragment.appendChild(
+          document.createTextNode(text.slice(lastIndex))
+        );
+
+        node.replaceWith(fragment);
+      });
+    }
+
+    // Monitor dynamically loaded business listings.
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+
+      try {
+        makePhoneNumbersClickable();
+      } finally {
+        observer.observe(cards, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+      }
+    });
+
+    makePhoneNumbersClickable();
+
+    observer.observe(cards, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+
+  })();
+</script>
+
 <script src="config.js?v=sheet1"></script>
 <script src="app.js?v=sheet1"></script>
+
 </body>
 </html>
